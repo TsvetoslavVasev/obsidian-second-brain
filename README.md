@@ -35,14 +35,10 @@ The path is yours to choose. An existing folder or vault works too: the installe
 
 ```mermaid
 flowchart LR
-    A[You give Claude a task] --> B[Claude reads the vault's CLAUDE.md]
-    B --> C[Claude reads the workstream MOC]
-    C --> D[Claude opens only the 1 to 3 notes it needs]
-    D --> E[Claude does the work]
-    E --> F[Claude writes an atomic note and links it from the MOC]
-    F --> G[You read it in Obsidian]
-    E -. 25 tool calls with no vault write .-> H[Stop hook asks for the write-back]
-    H --> F
+    C[Claude Code] -- "2. writes result back" --> V[(Obsidian vault)]
+    V -- "1. reads map, then 1-3 notes" --> C
+    H[Stop hook] -. "nudges if step 2 skipped" .-> C
+    Y[You] -. "read and fix notes" .-> V
 ```
 
 There are four parts.
