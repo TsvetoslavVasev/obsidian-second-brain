@@ -31,6 +31,26 @@ The path is yours to choose. An existing folder or vault works too: the installe
 | `--no-plugins` | skip the plugin and theme downloads |
 | `--no-claude` | set up the vault only, leave Claude Code's config alone |
 
+## Install with an agent
+
+You can let Claude Code do the install. The repository carries a skill, `install-second-brain`, that tells the agent to run `install.sh` and report what happened; the agent does not edit any config by hand.
+
+Paste this into Claude Code, with your own vault path:
+
+```text
+Clone git@github.com:TsvetoslavVasev/obsidian-second-brain.git into ~/obsidian-second-brain,
+then follow .claude/skills/install-second-brain/SKILL.md in it to install the second brain
+with the vault at ~/SecondBrain.
+```
+
+If you already cloned the repository, open Claude Code in it and type:
+
+```text
+/install-second-brain ~/SecondBrain
+```
+
+The agent runs the installer, tells you what was created or kept, and leaves you the two steps only you can do: open the folder as a vault in Obsidian and trust the plugins.
+
 ## How it works
 
 ![How it works: Claude Code reads the map and a few notes from the Obsidian vault, writes results back, and a Stop hook nudges it if it forgets](assets/how-it-works.svg)
@@ -117,10 +137,12 @@ This removes the hook, its `settings.json` entry, `second-brain.json` and the bl
 | Path | Purpose |
 |---|---|
 | `install.sh` | The installer. |
+| `.claude/skills/install-second-brain/` | The skill an agent follows to install. |
 | `new-workstream.sh` | Adds a workstream to the vault. |
 | `uninstall.sh` | Removes the Claude Code wiring. |
 | `hooks/vault-nudge.py` | The Stop hook. |
 | `scripts/claude_setup.py` | Edits Claude Code's `settings.json` and `CLAUDE.md`. |
 | `claude/second-brain.md` | The block added to Claude Code's `CLAUDE.md`. |
+| `assets/` | The diagram in this README. |
 | `vault/` | Vault templates. |
 | `obsidian/` | Obsidian config templates. |
