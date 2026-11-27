@@ -19,7 +19,9 @@ The installer does all the work. Your job is to run it and report. Do not copy f
 
    Options, only when the user asks for them: `--no-plugins` (no downloads), `--no-claude` (vault only, Claude Code's config untouched).
 4. **Read the output.** Each line says `create`, `keep`, `download` or `FAILED`.
-   - `FAILED` on a plugin or theme means the download did not work. Run the installer once more. If it fails again, tell the user which one, and that it can be installed inside Obsidian from Settings.
+   - `FAILED ... could not download` means a network problem. Run the installer once more. If it fails again, tell the user which one, and that it can be installed inside Obsidian from Settings.
+   - `FAILED ... does not match checksums.sha256` means the downloaded file is not the one this repository pinned. Do not retry, do not download the file yourself and do not edit `checksums.sha256`. Tell the user which file failed and stop there: they decide what to do.
+   - The script exits with status 1 when any line says `FAILED`; the rest of the install is still in place.
    - An error about `settings.json` not being valid JSON: show the user the message and stop. Do not repair the file yourself.
 5. **Report to the user**, in a few lines: the vault path, what was created, what was kept, anything that failed. Then give the three steps only they can do:
    1. Open Obsidian, choose "Open folder as vault" and pick the vault path.

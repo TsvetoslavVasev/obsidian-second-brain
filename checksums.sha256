@@ -1,0 +1,15 @@
+# SHA-256 of every file install.sh downloads, keyed by its path under .obsidian/.
+# A download that does not match is deleted and reported as FAILED.
+# To move to a new version: change the version in install.sh, download the
+# files, check them, and replace the lines here (shasum -a 256 <file>).
+9c6c5eb0914a1d507ae391ddb9ef05eeffcd56b730ed6679a7755c72fcaba2f6  plugins/homepage/main.js
+519783c5a913d4e3591b1cc9896d84bc8d5e4a210cf032d92fabe0ceaf6d731c  plugins/homepage/manifest.json
+bf346def46e6626446c54983f7e6ce4775b84b01159cd046301e9be5c3407589  plugins/homepage/styles.css
+ada0b009706556c98101f953a6a87f5cafd3001085df593d3be28eeeea218201  plugins/obsidian-icon-folder/main.js
+f524a18d69e990a244173a3595681c39a20bcbc9dc18b59af51e45660fef5ca2  plugins/obsidian-icon-folder/manifest.json
+56ffeb8349f4af97dab8a14fcadcb0019d3b37b116d7a34aa21e958e98455a89  plugins/obsidian-icon-folder/styles.css
+1828abaacdab4c5578b705a625c585b30512f8efad4c7cfc5a18e70cc3557468  plugins/obsidian-style-settings/main.js
+9cffdc20cf2aa1354820e0050b694b0f9b576446e3d5d44a36ae8b0187e5bfb8  plugins/obsidian-style-settings/manifest.json
+ee7937d2be50653a89ccb30ae5f0572b23507d5b7f1328d005271a363075bfd8  plugins/obsidian-style-settings/styles.css
+67a4ff8e848607644a3092bb5b016c934dba0672a3411143e314348ac6d4f7e7  themes/Minimal/manifest.json
+b63ef8a162529a06a945b51a4dacf73333b1d273660be26c86def455584996a8  themes/Minimal/theme.css

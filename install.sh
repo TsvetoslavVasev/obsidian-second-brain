@@ -15,6 +15,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 VAULT="$HOME/SecondBrain"
 PLUGINS=1
+FAILED=0
 CLAUDE=1
 
 for arg in "$@"; do
@@ -63,45 +64,54 @@ for file in app.json appearance.json core-plugins.json community-plugins.json \
   copy_new "$REPO/obsidian/$file" "$OBS/$file"
 done
 
-# Community plugins and theme, pinned, from each project's own GitHub releases.
-fetch() { curl -fsSL --retry 2 -o "$2" "$1"; }
+# Community plugins and theme: pinned versions from each project's own GitHub
+# releases, each file checked against checksums.sha256 before it is installed.
+fetch() { curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 -o "$2" "$1"; }
 
-plugin() { # id repo version
-  local dir="$OBS/plugins/$1" base="https://github.com/$2/releases/download/$3"
-  if [ -f "$dir/main.js" ]; then echo "  keep      plugin $1"; return; fi
-  mkdir -p "$dir"
-  if fetch "$base/main.js" "$dir/main.js" && fetch "$base/manifest.json" "$dir/manifest.json"; then
-    fetch "$base/styles.css" "$dir/styles.css" 2>/dev/null || rm -f "$dir/styles.css"
-    echo "  download  plugin $1 $3"
-  else
-    rm -f "$dir/main.js" "$dir/manifest.json"
-    echo "  FAILED    plugin $1 $3 (install it later from Settings > Community plugins)"
-  fi
+verified() { # file key
+  local want
+  want="$(awk -v key="$2" '$2 == key { print $1 }' "$REPO/checksums.sha256")"
+  [ -n "$want" ] && [ "$(python3 -c 'import hashlib, sys; print(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())' "$1")" = "$want" ]
 }
 
-theme() { # name repo version
-  local dir="$OBS/themes/$1" base="https://github.com/$2/releases/download/$3"
-  if [ -f "$dir/theme.css" ]; then echo "  keep      theme $1"; return; fi
-  mkdir -p "$dir"
-  if fetch "$base/theme.css" "$dir/theme.css" && fetch "$base/manifest.json" "$dir/manifest.json"; then
-    echo "  download  theme $1 $3"
-  else
-    rm -f "$dir/theme.css" "$dir/manifest.json"
-    echo "  FAILED    theme $1 $3 (install it later from Settings > Appearance > Themes)"
-  fi
+download() { # label path-under-.obsidian repo version file...
+  local label="$1" rel="$2" base="https://github.com/$3/releases/download/$4" tmp file
+  shift 4
+  if [ -f "$OBS/$rel/$1" ]; then echo "  keep      $label"; return; fi
+  tmp="$(mktemp -d)"
+  for file in "$@"; do
+    if ! fetch "$base/$file" "$tmp/$file"; then
+      echo "  FAILED    $label: could not download $file (rerun, or install it inside Obsidian)"
+      rm -rf "$tmp"; FAILED=1; return
+    fi
+    if ! verified "$tmp/$file" "$rel/$file"; then
+      echo "  FAILED    $label: $file does not match checksums.sha256, not installed"
+      rm -rf "$tmp"; FAILED=1; return
+    fi
+  done
+  mkdir -p "$OBS/$rel"
+  for file in "$@"; do mv "$tmp/$file" "$OBS/$rel/$file"; done
+  rm -rf "$tmp"
+  echo "  download  $label (verified)"
 }
 
 if [ "$PLUGINS" = 1 ]; then
   echo "Plugins and theme:"
-  plugin homepage                mirnovov/obsidian-homepage       4.6.0
-  plugin obsidian-icon-folder    FlorianWoelki/obsidian-iconize   2.14.7
-  plugin obsidian-style-settings mgmeyers/obsidian-style-settings 1.0.9
-  theme  Minimal                 kepano/obsidian-minimal          9.1.4
+  download "plugin homepage 4.6.0"                plugins/homepage                mirnovov/obsidian-homepage       4.6.0  main.js manifest.json styles.css
+  download "plugin obsidian-icon-folder 2.14.7"   plugins/obsidian-icon-folder    FlorianWoelki/obsidian-iconize   2.14.7 main.js manifest.json styles.css
+  download "plugin obsidian-style-settings 1.0.9" plugins/obsidian-style-settings mgmeyers/obsidian-style-settings 1.0.9  main.js manifest.json styles.css
+  download "theme Minimal 9.1.4"                  themes/Minimal                  kepano/obsidian-minimal          9.1.4  theme.css manifest.json
 fi
 
 if [ "$CLAUDE" = 1 ]; then
   echo "Claude Code ($CLAUDE_DIR):"
   python3 "$REPO/scripts/claude_setup.py" install --claude-dir "$CLAUDE_DIR" --vault "$VAULT"
+fi
+
+if [ "$FAILED" = 1 ]; then
+  echo
+  echo "Finished with FAILED lines above: those plugins or the theme are not installed." >&2
+  echo "Everything else is in place. Rerun this script to try the downloads again." >&2
 fi
 
 cat <<EOF
@@ -113,3 +123,4 @@ Done. Next:
   4. Start a new Claude Code session and work as usual. Claude reads the
      vault's CLAUDE.md and the workstream MOC, and writes results back.
 EOF
+exit "$FAILED"

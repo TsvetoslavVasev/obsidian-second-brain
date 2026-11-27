@@ -77,7 +77,7 @@ In the vault:
 | `_attachments/` | Pasted images go here. |
 | `.obsidian/` | Core plugin switches, attachment folder, theme choice, CSS snippet, plugin settings. |
 
-Obsidian plugins and theme, each downloaded from its own GitHub releases at a pinned version:
+Obsidian plugins and theme, each downloaded from its own GitHub releases at a pinned version. Every downloaded file is checked against the SHA-256 in `checksums.sha256`; a file that does not match is deleted, reported as `FAILED` and not installed, and the script exits with status 1:
 
 | Name | Version | Purpose |
 |---|---|---|
@@ -137,6 +137,7 @@ This removes the hook, its `settings.json` entry, `second-brain.json` and the bl
 | Path | Purpose |
 |---|---|
 | `install.sh` | The installer. |
+| `checksums.sha256` | SHA-256 of every file the installer downloads. |
 | `.claude/skills/install-second-brain/` | The skill an agent follows to install. |
 | `new-workstream.sh` | Adds a workstream to the vault. |
 | `uninstall.sh` | Removes the Claude Code wiring. |
