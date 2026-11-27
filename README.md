@@ -33,13 +33,7 @@ The path is yours to choose. An existing folder or vault works too: the installe
 
 ## How it works
 
-```mermaid
-flowchart LR
-    C[Claude Code] -- "2. writes result back" --> V[(Obsidian vault)]
-    V -- "1. reads map, then 1-3 notes" --> C
-    H[Stop hook] -. "nudges if step 2 skipped" .-> C
-    Y[You] -. "read and fix notes" .-> V
-```
+![How it works: Claude Code reads the map and a few notes from the Obsidian vault, writes results back, and a Stop hook nudges it if it forgets](assets/how-it-works.svg)
 
 There are four parts.
 
