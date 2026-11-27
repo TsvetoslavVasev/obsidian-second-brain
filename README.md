@@ -4,7 +4,27 @@ An Obsidian vault that Claude Code reads before it works and writes to when it f
 
 One script sets up the vault, the Obsidian plugins and theme, and the Claude Code wiring.
 
-## Quick start
+## Install with an agent
+
+The fastest way: tell your coding agent to do it. Paste this prompt into Claude Code (or another agent with a shell), with your own vault path:
+
+```text
+Clone git@github.com:TsvetoslavVasev/obsidian-second-brain.git into ~/obsidian-second-brain,
+then follow .claude/skills/install-second-brain/SKILL.md in it to install the second brain
+with the vault at ~/SecondBrain.
+```
+
+The repository carries a skill, `install-second-brain`, that tells the agent to run `install.sh` and report what happened. The agent does not edit any config by hand. It tells you what was created or kept, and leaves you the two steps only you can do: open the folder as a vault in Obsidian and trust the plugins.
+
+If you already cloned the repository, open Claude Code in it and type:
+
+```text
+/install-second-brain ~/SecondBrain
+```
+
+You need [Claude Code](https://claude.com/claude-code) and [Obsidian](https://obsidian.md) (`brew install --cask obsidian`) either way.
+
+## Install by hand
 
 You need macOS or Linux, `python3`, `curl`, [Claude Code](https://claude.com/claude-code) and [Obsidian](https://obsidian.md) (`brew install --cask obsidian`).
 
@@ -30,26 +50,6 @@ The path is yours to choose. An existing folder or vault works too: the installe
 | `./install.sh <path>` | vault at `<path>` (default `~/SecondBrain`) |
 | `--no-plugins` | skip the plugin and theme downloads |
 | `--no-claude` | set up the vault only, leave Claude Code's config alone |
-
-## Install with an agent
-
-You can let Claude Code do the install. The repository carries a skill, `install-second-brain`, that tells the agent to run `install.sh` and report what happened; the agent does not edit any config by hand.
-
-Paste this into Claude Code, with your own vault path:
-
-```text
-Clone git@github.com:TsvetoslavVasev/obsidian-second-brain.git into ~/obsidian-second-brain,
-then follow .claude/skills/install-second-brain/SKILL.md in it to install the second brain
-with the vault at ~/SecondBrain.
-```
-
-If you already cloned the repository, open Claude Code in it and type:
-
-```text
-/install-second-brain ~/SecondBrain
-```
-
-The agent runs the installer, tells you what was created or kept, and leaves you the two steps only you can do: open the folder as a vault in Obsidian and trust the plugins.
 
 ## How it works
 
