@@ -1,0 +1,39 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("_attachments")'
+views:
+  - type: cards
+    name: Workstreams
+    filters:
+      and:
+        - file.hasTag("moc")
+    order:
+      - file.name
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: Recently updated
+    filters:
+      and:
+        - updated
+    order:
+      - file.name
+      - file.folder
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+    limit: 15
+  - type: table
+    name: Recently edited
+    order:
+      - file.name
+      - file.folder
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 10

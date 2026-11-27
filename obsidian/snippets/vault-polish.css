@@ -1,0 +1,95 @@
+/* vault-polish — typography, headings, callouts, tables, folder accents.
+   Sits on top of the Minimal theme. Toggle under Settings → Appearance → CSS snippets. */
+
+body {
+  --font-text-theme: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-interface-theme: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-monospace-theme: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --line-height-normal: 1.65;
+  --file-line-width: 46rem;
+  --h1-weight: 750;
+  --h2-weight: 680;
+  --h3-weight: 620;
+  --h1-size: 1.9em;
+  --h2-size: 1.4em;
+  --h3-size: 1.15em;
+  --inline-title-size: 2.1em;
+  --inline-title-weight: 800;
+}
+
+/* Heading colours: one hue per level, soft in light and dark. */
+.theme-light { --h1-color: #3b3f8f; --h2-color: #5b4bc4; --h3-color: #2c7a7b; --h4-color: #8a5a1f; }
+.theme-dark  { --h1-color: #b7bdff; --h2-color: #c3b4ff; --h3-color: #7fd3cf; --h4-color: #e6c08a; }
+
+/* H2 gets a quiet underline so MOC sections read as sections. */
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* Inline title: subtle gradient. */
+.inline-title {
+  background: linear-gradient(90deg, var(--h1-color), var(--h2-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Links: no underline until hover. */
+.markdown-rendered a.internal-link,
+.cm-hmd-internal-link .cm-underline { text-decoration: none; }
+.markdown-rendered a.internal-link:hover { text-decoration: underline; }
+
+/* Inline code as small pills. */
+.markdown-rendered code,
+.cm-s-obsidian span.cm-inline-code {
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+}
+
+/* Callouts: rounded, left accent bar, lighter fill. */
+.callout {
+  border-radius: 10px;
+  border: none;
+  border-left: 4px solid rgb(var(--callout-color));
+  background-color: rgba(var(--callout-color), 0.07);
+  padding: 0.75em 1em;
+}
+.callout-title { font-weight: 650; }
+
+/* Status callouts for MOCs: [!shipped] [!blocked] [!owed] */
+.callout[data-callout="shipped"] { --callout-color: 76, 185, 138; --callout-icon: lucide-rocket; }
+.callout[data-callout="blocked"] { --callout-color: 224, 88, 79;  --callout-icon: lucide-octagon-x; }
+.callout[data-callout="owed"]    { --callout-color: 242, 163, 58; --callout-icon: lucide-hourglass; }
+.callout[data-callout="goal"]    { --callout-color: 139, 108, 240; --callout-icon: lucide-target; }
+
+/* Tables: full width, zebra rows, sticky-looking header. */
+.markdown-rendered table { width: 100%; border-radius: 8px; overflow: hidden; }
+.markdown-rendered th {
+  background: var(--background-secondary-alt);
+  font-weight: 650;
+  text-align: left;
+}
+.markdown-rendered tbody tr:nth-child(even) { background: var(--background-secondary); }
+
+/* Images: rounded with soft shadow. */
+.markdown-rendered img:not([width]),
+.markdown-source-view img {
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* File explorer: per-workstream accent on top-level folders (new-workstream.sh appends one line per folder at the end of this file). */
+.nav-folder-title[data-path] { border-left: 3px solid var(--ws, transparent); }
+.nav-folder-title[data-path] .iconize-icon { color: var(--ws); }
+
+/* Hide the attachments folder from the explorer. */
+.nav-folder-title[data-path="_attachments"] { opacity: 0.45; }
+
+/* Properties block: quieter. */
+.metadata-container { font-size: 0.85em; opacity: 0.85; }
+
+/* Workstream accents (managed by new-workstream.sh). */
+.nav-folder-title[data-path="Example workstream"] { --ws: #4F8FF7; }
